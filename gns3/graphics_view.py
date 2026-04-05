@@ -636,16 +636,11 @@ class GraphicsView(QtWidgets.QGraphicsView):
             hBar = self.horizontalScrollBar()
             vBar = self.verticalScrollBar()
             delta = mapped_global_pos - self._last_mouse_position
-            #OLD SCROLLBAR - CAUSES CRASH
-            #hBar.setValue(int(hBar.value() + (delta.x() if QtWidgets.QApplication.isRightToLeft() else -delta.x())))
-            #vBar.setValue(int(vBar.value() - delta.y()))
             #FIX FOR SCROLLBAR CRASH
             dx = int(delta.x())
             dy = int(delta.y())
-
             hBar.setValue(hBar.value() + (-dx if not QtWidgets.QApplication.isRightToLeft() else dx))
             vBar.setValue(vBar.value() + dy)
-            #END SCROLLBAR FIX
             self._last_mouse_position = mapped_global_pos
         if self._adding_link and self._newlink and self._newlink in self.scene().items():
             # update the mouse position when the user is adding a link.
